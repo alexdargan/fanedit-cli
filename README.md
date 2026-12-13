@@ -67,11 +67,13 @@ Real `ffprobe` + live `RPU` + `MediaInfo` output on the final `1 h 31 min` (`12.
     Audio : DTS XLL (DTS-HD Master Audio), 6 channels, 48.0 kHz, 24 bits, Lossless
     Text  : UTF-8 (S_TEXT/UTF8), Russian, Default: Yes
 
-### Playback Screenshots (MX Player)
+### Playback & MediaInfo Screenshots (MX Player / mpvEx)
 
-<img src="assets/proof_1.png" width="720" alt="MX Player HUD"><br>
-<img src="assets/proof_2.png" width="720" alt="Frame and Subtitles 1"><br>
-<img src="assets/proof_3.png" width="720" alt="Frame and Subtitles 2">
+<img src="assets/proof_1.png" width="720" alt="21:14 Night + Subtitles (HW)"><br>
+<img src="assets/proof_2.png" width="720" alt="1:19:39 Daylight Scene (HW)"><br>
+<img src="assets/proof_3.png" width="720" alt="1:31:20 Finale (HW)"><br>
+<img src="assets/proof_4_dv.png" width="360" alt="mpvEx MediaInfo Video DV 8.1">
+<img src="assets/proof_5_dts.png" width="360" alt="mpvEx MediaInfo DTS-HD MA 5.1">
 
 ## Disclaimer
 This repository contains automation code only and does not include or distribute any copyrighted media files.
