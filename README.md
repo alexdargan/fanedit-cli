@@ -67,5 +67,11 @@ Real `ffprobe` + live `RPU` + `MediaInfo` output on the final `1 h 31 min` (`12.
     Audio : DTS XLL (DTS-HD Master Audio), 6 channels, 48.0 kHz, 24 bits, Lossless
     Text  : UTF-8 (S_TEXT/UTF8), Russian, Default: Yes
 
+### Playback Screenshots (MX Player)
+
+[assets/proof_1.png]
+[assets/proof_2.png]
+[assets/proof_3.png]
+
 ## Disclaimer
 This repository contains automation code only and does not include or distribute any copyrighted media files.
