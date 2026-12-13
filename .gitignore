@@ -1,0 +1,14 @@
+*.mkv
+*.mp4
+*.mka
+*.srt
+_seg_*
+_part_*
+_v_*
+_a_*
+_tmp*
+_plist.txt
+_src.srt
+_out.srt
+__pycache__/
+.DS_Store
