@@ -69,9 +69,9 @@ Real `ffprobe` + live `RPU` + `MediaInfo` output on the final `1 h 31 min` (`12.
 
 ### Playback Screenshots (MX Player)
 
-[assets/proof_1.png]
-[assets/proof_2.png]
-[assets/proof_3.png]
+<img src="assets/proof_1.png" width="720" alt="MX Player HUD"><br>
+<img src="assets/proof_2.png" width="720" alt="Frame and Subtitles 1"><br>
+<img src="assets/proof_3.png" width="720" alt="Frame and Subtitles 2">
 
 ## Disclaimer
 This repository contains automation code only and does not include or distribute any copyrighted media files.
