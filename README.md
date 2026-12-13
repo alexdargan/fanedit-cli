@@ -46,23 +46,26 @@ Cutting Open-GOP 4K HEVC Matroska files (where keyframes often have `dts=N/A`) w
 
 ## Verification Proof (OnePlus Ace 6 / Termux)
 
-Real output on a 1h 31m 38s (`12.91 GB`) 4K Dolby Vision Profile 8.1 + DTS-HD MA 5.1 feature edit:
+Real `ffprobe` + live `RPU` + `MediaInfo` output on the final `1 h 31 min` (`12.0 GiB`, `18.8 Mb/s`) feature edit:
 
-    index=0
-    codec_name=hevc
-    codec_type=video
-    color_transfer=smpte2084
-    side_data_type=DOVI configuration record
-    dv_profile=8
-    rpu_present_flag=1
-    index=1
-    codec_name=dts
-    codec_type=audio
-    index=2
-    codec_name=subrip
-    codec_type=subtitle
-    duration=5498.614000
+    === FFPROBE ===
+    index=0 | hevc (Main 10), 3840x2160, yuv420p10le, 25/1 fps, bt2020 / smpte2084
+    DOVI configuration record: dv_profile=8, rpu_present_flag=1, bl_present_flag=1, dv_bl_signal_compatibility_id=1
+    index=1 | dts (DTS-HD MA), 48000 Hz, 6 channels (5.1(side))
+    index=2 | subrip (UTF-8, Russian)
+    duration=5498.614000 | size=12911610134 | bit_rate=18785257
     Summary: DV=OK | dec_err=1 | pts_gaps=7
+
+    === LIVE RPU FRAMES (Start / Mid / End) ===
+    @ 100.000000s  -> Dolby Vision RPU Data + Dolby Vision Metadata + Mastering display + CLL
+    @ 2699.178000s -> Dolby Vision RPU Data + Dolby Vision Metadata + Mastering display + CLL
+    @ 5398.614000s -> Dolby Vision RPU Data + Dolby Vision Metadata + Mastering display + CLL
+
+    === MEDIAINFO ===
+    Video : HEVC, Main 10@L5@Main, 3840x2160, 10 bits, BT.2020 PQ
+            Dolby Vision, Version 1.0, Profile 8.1, dvhe.08.07, BL+RPU, HDR10 compatible
+    Audio : DTS XLL (DTS-HD Master Audio), 6 channels, 48.0 kHz, 24 bits, Lossless
+    Text  : UTF-8 (S_TEXT/UTF8), Russian, Default: Yes
 
 ## Disclaimer
 This repository contains automation code only and does not include or distribute any copyrighted media files.
