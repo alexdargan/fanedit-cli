@@ -84,24 +84,31 @@ def has_subs(path: str) -> bool:
 
 
 def cmd_cut(args: argparse.Namespace) -> None:
-    removes = []
+    removes: list[tuple[float, float | None]] = []
     for r in args.remove:
         if "-" not in r:
-            raise SystemExit(f"Invalid range '{r}'. Expected START-END (e.g. 50:23-50:37).")
+            raise SystemExit(f"Invalid range '{r}'. Expected START-END (e.g. 50:23-50:37 or 55:51-end).")
         a, b = r.split("-", 1)
-        st, en = parse_time(a), parse_time(b)
-        if en <= st:
+        st = parse_time(a)
+        en = None if b.strip().lower() in ("end", "eof") else parse_time(b)
+        if en is not None and en <= st:
             raise SystemExit(f"Range end must be greater than start: {r}")
         removes.append((st, en))
-    removes.sort()
+    removes.sort(key=lambda x: (x[0], float("inf") if x[1] is None else x[1]))
 
     keeps: list[tuple[float, float | None]] = []
-    cur = 0.0
+    cur: float | None = 0.0
     for st, en in removes:
+        if cur is None:
+            break
         if st > cur:
             keeps.append((cur, st))
-        cur = max(cur, en)
-    keeps.append((cur, None))
+        if en is None:
+            cur = None
+        else:
+            cur = max(cur, en)
+    if cur is not None:
+        keeps.append((cur, None))
 
     sub_cues = []
     if has_subs(args.input):
