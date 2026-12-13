@@ -72,12 +72,13 @@ Real `ffprobe` + live `RPU` + `MediaInfo` output on the final `1 h 31 min` (`12.
 <img src="assets/proof_0a_sniper_hw.png" width="360" alt="Night Sniper Scene (HW)">
 <img src="assets/proof_0b_car_hw.png" width="360" alt="Car Scene (HW)"><br>
 <img src="assets/proof_0c_portrait.png" width="360" alt="Close-up HDR Frame">
-<img src="assets/proof_1_night_hw.png" width="360" alt="1:16:15 Night HDR (HW)"><br>
+<img src="assets/proof_1_night_hw.png" width="360" alt="1:16:15 Night HDR (HW)">
+<img src="assets/proof_1_night_clean.png" width="360" alt="1:16:15 Night HDR (HW)"><br>
 <img src="assets/proof_2_day_hw.png" width="360" alt="1:19:39 Daylight Scene (HW)">
 <img src="assets/proof_3_finale_hw.png" width="360" alt="1:31:20 Finale (HW)"><br><br>
-<img src="assets/proof_4_dv.png" width="235" alt="mpvEx MediaInfo Video DV 8.1">
-<img src="assets/proof_5_dts.png" width="235" alt="mpvEx MediaInfo DTS-HD MA 5.1">
-<img src="assets/proof_6_sub.png" width="235" alt="mpvEx MediaInfo Russian SRT">
+<img src="assets/proof_4_mediainfo_video.png" width="48%" alt="MediaInfo Video (Dolby Vision / HDR10)"> <img src="assets/proof_5_mediainfo_audio.png" width="48%" alt="MediaInfo Audio (DTS-HD MA 5.1)">
+
+
 
 ## Disclaimer
 This repository contains automation code only and does not include or distribute any copyrighted media files.
