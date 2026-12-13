@@ -21,6 +21,12 @@ Cutting Open-GOP 4K HEVC Matroska files (where keyframes often have `dts=N/A`) w
 - `numpy`
 - `ffmpeg` and `ffprobe` in `PATH`
 
+## Installation
+
+    pip install .
+
+After installation, `fanedit` is available globally (or run directly via `python3 fanedit.py`).
+
 ## Usage
 
 ### 1. Cut out unwanted segments (`cut`)
@@ -43,6 +49,11 @@ Cutting Open-GOP 4K HEVC Matroska files (where keyframes often have `dts=N/A`) w
 ### 5. Lossless DTS-HD MA sync & silence finder (`autosync.py`)
 
     python3 autosync.py --ref reference.mkv --audio track.dts --out synced.mka
+
+### 6. Build from a JSON preset (`build`)
+
+    fanedit build presets/jackal-s01/preset.example.json
+    fanedit build preset.json --dry-run
 
 ## Verification Proof (OnePlus Ace 6 / Termux)
 
