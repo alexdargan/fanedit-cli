@@ -69,9 +69,12 @@ Real `ffprobe` + live `RPU` + `MediaInfo` output on the final `1 h 31 min` (`12.
 
 ### Playback & MediaInfo Screenshots (MX Player / mpvEx)
 
-<img src="assets/proof_1_night_hw.png" width="720" alt="1:16:15 Night HDR (HW)"><br>
-<img src="assets/proof_2_day_hw.png" width="720" alt="1:19:39 Daylight Scene (HW)"><br>
-<img src="assets/proof_3_finale_hw.png" width="720" alt="1:31:20 Finale (HW)"><br>
+<img src="assets/proof_0a_sniper_hw.png" width="360" alt="Night Sniper Scene (HW)">
+<img src="assets/proof_0b_car_hw.png" width="360" alt="Car Scene (HW)"><br>
+<img src="assets/proof_0c_portrait.png" width="360" alt="Close-up HDR Frame">
+<img src="assets/proof_1_night_hw.png" width="360" alt="1:16:15 Night HDR (HW)"><br>
+<img src="assets/proof_2_day_hw.png" width="360" alt="1:19:39 Daylight Scene (HW)">
+<img src="assets/proof_3_finale_hw.png" width="360" alt="1:31:20 Finale (HW)"><br><br>
 <img src="assets/proof_4_dv.png" width="235" alt="mpvEx MediaInfo Video DV 8.1">
 <img src="assets/proof_5_dts.png" width="235" alt="mpvEx MediaInfo DTS-HD MA 5.1">
 <img src="assets/proof_6_sub.png" width="235" alt="mpvEx MediaInfo Russian SRT">
