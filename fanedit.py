@@ -1,3 +1,5 @@
+import json
+import shutil
 #!/usr/bin/env python3
 import argparse
 import os
@@ -318,6 +320,56 @@ def cmd_verify(args: argparse.Namespace) -> None:
         print(f"Sync check @ {t_exact:.1f}s: AV_shift={a_t - v_t:+.3f}s")
 
 
+
+def cmd_build(args: argparse.Namespace) -> None:
+    preset_path = os.path.abspath(args.preset)
+    base_dir = os.path.dirname(preset_path)
+    with open(preset_path, encoding="utf-8") as f:
+        cfg = json.load(f)
+
+    work_dir = cfg.get("work_dir", "build_parts")
+    if not os.path.isabs(work_dir):
+        work_dir = os.path.join(base_dir, work_dir)
+    if not args.dry_run:
+        os.makedirs(work_dir, exist_ok=True)
+
+    output_path = cfg["output"]
+    if not os.path.isabs(output_path):
+        output_path = os.path.join(base_dir, output_path)
+
+    parts = []
+    for idx, item in enumerate(cfg.get("sources", []), 1):
+        inp = item["input"]
+        if not os.path.isabs(inp):
+            inp = os.path.join(base_dir, inp)
+        ranges = item.get("remove") or []
+        if ranges:
+            part_name = item.get("output") or f"part_{idx:02d}.mkv"
+            part_out = part_name if os.path.isabs(part_name) else os.path.join(work_dir, part_name)
+            cmd = [sys.executable, __file__, "cut", "-i", inp, "-o", part_out, "--remove", *ranges]
+            print("+", " ".join(cmd))
+            if not args.dry_run:
+                subprocess.run(cmd, check=True)
+            parts.append(part_out)
+        else:
+            parts.append(inp)
+
+    if len(parts) > 1:
+        cmd = [sys.executable, __file__, "merge", *parts, "-o", output_path]
+        print("+", " ".join(cmd))
+        if not args.dry_run:
+            subprocess.run(cmd, check=True)
+    elif len(parts) == 1 and parts[0] != output_path:
+        print(f"+ copy {parts[0]} -> {output_path}")
+        if not args.dry_run:
+            shutil.copy2(parts[0], output_path)
+
+    if cfg.get("verify", True):
+        cmd = [sys.executable, __file__, "verify", output_path]
+        print("+", " ".join(cmd))
+        if not args.dry_run:
+            subprocess.run(cmd, check=True)
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Lossless 4K DV/HDR + DTS-HD MA fan-edit CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -348,6 +400,10 @@ def main() -> None:
     p_ver.add_argument("--at", type=float, default=60.0, help="Timestamp (s) in input for sync check")
     p_ver.set_defaults(func=cmd_verify)
 
+    p_build = sub.add_parser("build", help="Build full fan-edit from a JSON preset")
+    p_build.add_argument("preset", help="Path to preset.json")
+    p_build.add_argument("--dry-run", action="store_true", help="Print commands without executing")
+    p_build.set_defaults(func=cmd_build)
     args = parser.parse_args()
     args.func(args)
 

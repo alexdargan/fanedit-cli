@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install fanedit-cli
+        run: pip install -e .
+      - name: Generate test MKV and run cut/merge/verify
+        run: |
+          ffmpeg -nostdin -y -f lavfi -i testsrc2=duration=6:size=320x180:rate=25 \
+            -f lavfi -i sine=frequency=440:duration=6:sample_rate=48000 \
+            -c:v libx264 -g 25 -c:a aac -shortest test_src.mkv
+          fanedit cut -i test_src.mkv -o test_cut.mkv --remove 00:02-00:03
+          fanedit merge test_cut.mkv test_cut.mkv -o test_merged.mkv
+          fanedit verify test_merged.mkv
+          cat << 'JSON' > test_preset.json
+          {"work_dir": "ci_tmp", "output": "test_built.mkv", "verify": true, "sources": [{"input": "test_src.mkv", "output": "p1.mkv", "remove": ["00:02-00:03"]}, {"input": "test_src.mkv", "output": "p2.mkv", "remove": ["00:04-00:05"]}]}
+          JSON
+          fanedit build test_preset.json

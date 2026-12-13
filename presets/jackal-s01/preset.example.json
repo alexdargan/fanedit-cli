@@ -1,0 +1,17 @@
+{
+  "work_dir": "./build_parts",
+  "output": "Jackal_S01_CUSTOM.mkv",
+  "verify": true,
+  "sources": [
+    {
+      "input": "S01E01_4K_SYNCED.mkv",
+      "output": "S01E01_CUT.mkv",
+      "remove": ["09:01-10:37", "12:40-13:21"]
+    },
+    {
+      "input": "S01E02_4K_SYNCED.mkv",
+      "output": "S01E02_CUT.mkv",
+      "remove": ["00:00-14:22"]
+    }
+  ]
+}
